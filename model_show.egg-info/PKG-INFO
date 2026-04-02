@@ -1,0 +1,67 @@
+Metadata-Version: 2.4
+Name: model-show
+Version: 0.1.0
+Summary: Interactive 2D visualization for PyTorch neural network models
+Author: model-show
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: numpy>=1.26
+Requires-Dist: torch>=2.0
+Requires-Dist: plotly>=5.20
+Requires-Dist: networkx>=3.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# model-show
+
+Modulo Python per visualizzare in 2D il grafo di un modello PyTorch (`nn.Module`) con navigazione interattiva (zoom/pan) e export HTML.
+
+## Funzionalita principali
+
+- Estrazione nodi layer con:
+  - nome layer
+  - tipo layer
+  - shape input/output (quando disponibile)
+  - numero parametri
+- Estrazione connessioni incluse skip connections (con sample input)
+- Rendering 2D interattivo con Plotly
+- Export in HTML standalone (offline)
+
+## Installazione
+
+```bash
+pip install -e .
+```
+
+## Uso rapido
+
+```python
+import torch
+import torch.nn as nn
+from model_show import ModelShow
+
+class TinyNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.seq = nn.Sequential(
+            nn.Linear(16, 32),
+            nn.ReLU(),
+            nn.Linear(32, 8)
+        )
+
+    def forward(self, x):
+        return self.seq(x)
+
+model = TinyNet().eval()
+sample = torch.randn(4, 16)
+
+viewer = ModelShow(model)
+viewer.extract_graph(sample_input=sample)
+viewer.show(title="TinyNet")
+viewer.export_html("tinynet_graph.html", title="TinyNet")
+```
+
+## Note
+
+- Per inferire correttamente connessioni e shape, passa sempre `sample_input`.
+- Senza sample input, il modulo crea un fallback lineare sui layer foglia.

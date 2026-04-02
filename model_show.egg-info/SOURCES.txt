@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+model_show/__init__.py
+model_show/api.py
+model_show/extractor.py
+model_show/ir.py
+model_show/layout.py
+model_show/renderer.py
+model_show.egg-info/PKG-INFO
+model_show.egg-info/SOURCES.txt
+model_show.egg-info/dependency_links.txt
+model_show.egg-info/requires.txt
+model_show.egg-info/top_level.txt
+tests/test_ir.py

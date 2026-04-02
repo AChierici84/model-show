@@ -1,0 +1,7 @@
+numpy>=1.26
+torch>=2.0
+plotly>=5.20
+networkx>=3.2
+
+[dev]
+pytest>=8.0
